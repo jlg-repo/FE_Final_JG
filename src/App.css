@@ -1,0 +1,215 @@
+/* Syntax Atlas styles
+
+/* ---------- page frame ---------- */
+
+/* centered column formatting for the whole page */
+.page {
+  max-width: 900px;           /* long lines are hard to read; cap the width */
+  margin: 0 auto;             /* auto left/right margins center the column */
+  padding: 0 16px;            /* keeps text off the screen edge on phones */
+}
+
+/* ---------- header ---------- */
+
+/* header, a white band with a thick accent edge */
+.site-header {
+  margin: 24px 0 16px;
+  padding: 20px 24px;
+  background: #FFFFFF;
+  border-left: 6px solid #2B6CB0;  /* accent stripe */
+  border-radius: 8px;
+}
+
+/* site name */
+.site-header h1 {
+  margin: 0;
+  color: #2B6CB0;
+  font-size: 2rem;
+  text-align: center;         /* centered site name */
+}
+
+/* tagline */
+.site-header h2 {
+  margin: 4px 0 12px;
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: #52606D;
+  text-align: center;         
+}
+
+/* problem statement */
+.site-header p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- search form, results ---------- */
+
+/* one white card, same idea as .box in the class examples */
+.box {
+  margin: 16px 0;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 1px solid #D9DED8;
+  border-radius: 8px;
+}
+
+/* section headings inside box */
+.box h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+/* ---------- search form ---------- */
+
+/* put the label on its own line above the input */
+label {
+  display: block;
+  font-weight: bold;
+}
+
+/* FLEXBOX REGION 1: the search box and its button side by side */
+.search-row {
+  display: flex;              /* lay the box and the button out in a row */
+  gap: 8px;                   /* space between them without a margin on either */
+  margin-top: 6px;
+}
+
+/* the text box: grows to fill the row; the button keeps its natural width */
+.search-row input {
+  flex: 1;                    /* take all the space the button doesn't need */
+  min-width: 0;               /* lets it shrink on a narrow phone instead of overflowing */
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #B8C0BA;
+  border-radius: 6px;
+}
+
+/* a clear outline when the box is active, so keyboard users can see where they are */
+.search-row input:focus {
+  outline: 2px solid #2B6CB0;
+  border-color: #2B6CB0;
+}
+
+/* the Search button: filled with the accent color so it's the obvious thing to press */
+button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  color: #FFFFFF;
+  background: #2B6CB0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;            /* the hand cursor says "clickable" */
+}
+
+/* a darker blue on hover, so the button reacts to the mouse */
+button:hover {
+  background: #1F4E80;
+}
+
+/* the hint under the search box: small and gray, so it doesn't compete with the box */
+.hint {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: #52606D;
+}
+
+/* ---------- repo cards ---------- */
+
+/* FLEXBOX REGION 2: the cards wrap into a grid of rows */
+.repo-list {
+  display: flex;              /* lay the cards out in a row */
+  flex-wrap: wrap;            /* when the row is full, start a new row */
+  gap: 12px;                  /* even space between cards, across and down */
+  margin: 12px 0 0;
+  padding: 0;                 /* remove the list's default left indent */
+  list-style: none;           /* remove the bullets; the cards are the visual items */
+}
+
+/* one card: grows to share the row, but never narrower than 260px */
+.repo-card {
+  flex: 1 1 260px;            /* grow: 1, shrink: 1, starting width: 260px */
+  padding: 12px 14px;
+  background: #F9FAFB;
+  border: 1px solid #D9DED8;
+  border-radius: 8px;
+}
+
+/* the repo name link: bold, in the accent color, and allowed to break if it's very long */
+.repo-card a {
+  font-weight: bold;
+  color: #2B6CB0;
+  text-decoration: none;      /* no underline until hover, for a cleaner card */
+  overflow-wrap: anywhere;    /* long names like owner/very-long-repo-name wrap instead of overflowing */
+}
+
+/* underline on hover, so it's clear the name is a link */
+.repo-card a:hover {
+  text-decoration: underline;
+}
+
+/* the star count and description lines */
+.repo-card p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* ---------- status messages (StatusMessage picks one of these by type) ---------- */
+
+/* loading: a calm blue */
+.status-loading {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #EAF2FB;
+  color: #1F4E80;
+}
+
+/* error: red, so it stands out */
+.status-error {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #FBE9E7;
+  color: #A3261B;
+}
+
+/* empty: a soft yellow; not an error, just nothing found */
+.status-empty {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #FFF6E0;
+  color: #7A5200;
+}
+
+/* remove the extra space above and below the two lines inside a message */
+.status-loading p,
+.status-error p,
+.status-empty p {
+  margin: 4px 0;
+}
+
+/* ---------- footer ---------- */
+
+/* the footer: small, quiet text under everything */
+.site-footer {
+  margin-top: 32px;
+  padding: 16px 0 32px;
+  border-top: 1px solid #D9DED8;
+  font-size: 0.875rem;
+  color: #52606D;
+}
+
+/* ---------- phones ---------- */
+
+/* on narrow screens, tighten the spacing so more fits */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 16px;
+  }
+  .site-header h1 {
+    font-size: 1.6rem;
+  }
+  .box {
+    padding: 12px 14px;
+  }
+}

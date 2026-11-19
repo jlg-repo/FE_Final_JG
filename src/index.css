@@ -1,0 +1,7 @@
+/* global styles: page background, text color, font */
+body {
+  margin: 0;
+  background: #f4f4f1;
+  color: #1b1b1a;
+  font-family: system-ui, sans-serif;
+}
