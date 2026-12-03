@@ -19,7 +19,7 @@ function AboutView() {
       {/* how to use the site: the buttons, in order */}
       <section>
         <h3>How to use this site</h3>
-        <p>Use the buttons at the top, left to right:</p>
+        <p>Use the buttons on the left, top to bottom:</p>
         {/* an ordered list, because the steps have an order */}
         <ol>
           <li>
