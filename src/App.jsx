@@ -6,6 +6,14 @@ import { useState } from "react";
 import Header from "./components/Header.jsx";
 import SearchBox from "./components/SearchBox.jsx";
 import RepoList from "./components/RepoList.jsx";
+import NavBar from "./components/NavBar.jsx";
+// the view components; Live Data Search has no file of its own (SearchBox + RepoList)
+import LearnView from "./components/LearnView.jsx";
+import AboutView from "./components/AboutView.jsx";
+import Footer from "./components/Footer.jsx";
+
+// the main App component
+
 
 function App() {
   // search text state
@@ -14,6 +22,19 @@ function App() {
   const [language, setLanguage] = useState("python");
   // search count state
   const [searchCount, setSearchCount] = useState(0);
+  const [darkMode, setDarkMode] = useState(true);
+  const themeLabel = darkMode ? "Light Mode" : "Dark Mode";
+  const [view, setView] = useState("about");
+
+  function handleViewChange(newView) {
+    setView(newView);
+  }
+
+  function toggleDarkMode() {
+    setDarkMode(!darkMode);
+  }
+
+
 
   // runs every time the search box changes
   function handleSearchChange(event) {
@@ -35,25 +56,36 @@ function App() {
 
   // return the page
   return (
+    <div className={darkMode ? "App dark-mode" : "App light-mode"}>
+      <button className="theme-toggle" onClick={toggleDarkMode}>
+        {themeLabel}
+      </button>
     <div className="page">
       {/* header */}
       <Header title="Syntax Atlas" subtitle="Your guide to programming languages" />
+            {/* navigation bar */}
+      <NavBar onViewChange={handleViewChange} />
+
       <main>
-        {/* searchbox contains two props, the text and the handlers */}
-        <SearchBox
-          value={searchText}
-          onSearchChange={handleSearchChange}
-          onSearchSubmit={handleSearchSubmit}
-        />
+        {/* show the view that is selected */}
+        {view === "learn" && <LearnView />}
+        {view === "about" && <AboutView />}
+        {/* searchbox contains 4 props, the text, language and the handlers */}
+        {view === "livecheck" && (
+          <SearchBox
+            value={searchText}
+            language = {language}
+        
+            onSearchChange={handleSearchChange}
+            onSearchSubmit={handleSearchSubmit}
+          />
+        )}
         {/* repository list */}
-        <RepoList language={language} searchCount={searchCount} />
+        {view === "livecheck" && <RepoList language={language} searchCount={searchCount} />}
       </main>
-      <footer className="site-footer">
-        {/* data source */}
-        <p>Data: live from the <a href="https://docs.github.com/en/rest/search/search#search-repositories">GitHub repository search API</a>.</p>
-      </footer>
+      <Footer />
     </div>
+  </div>
   );
 }
-
 export default App;

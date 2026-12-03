@@ -1,4 +1,4 @@
-/* Syntax Atlas styles
+/* Syntax Atlas styles */
 
 /* ---------- page frame ---------- */
 
@@ -11,11 +11,11 @@
 
 /* ---------- header ---------- */
 
-/* header, a white band with a thick accent edge */
+/* header, a cream band with a thick accent edge */
 .site-header {
   margin: 24px 0 16px;
   padding: 20px 24px;
-  background: #FFFFFF;
+  background: #F1ECE2;
   border-left: 6px solid #2B6CB0;  /* accent stripe */
   border-radius: 8px;
 }
@@ -30,7 +30,7 @@
 
 /* tagline */
 .site-header h2 {
-  margin: 4px 0 12px;
+  margin: 4px 0 0;            /* nothing below it now, so no bottom margin */
   font-size: 1.1rem;
   font-weight: normal;
   color: #52606D;
@@ -43,14 +43,46 @@
   line-height: 1.5;
 }
 
+/* ---------- navigation bar ---------- */
+
+/* FLEXBOX REGION 3: the view buttons in one centered row */
+.nav-bar {
+  display: flex;              /* lay the buttons out in a row */
+  flex-wrap: wrap;            /* on a narrow phone, wrap onto a second line instead of overflowing */
+  justify-content: center;    /* center the row under the header */
+  gap: 8px;                   /* even space between buttons, across and down */
+  margin: 0 0 24px;           /* extra space below, so the nav reads as separate from the content */
+  padding: 10px;
+  position: sticky;           /* scrolls with the page until it reaches the top, then stays there */
+  top: 8px;                   /* where it stops: 8px below the top of the window */
+  z-index: 1;                 /* keeps it above the cards that scroll underneath it */
+  background: #F1ECE2;
+  border: 1px solid #CFC7B8;
+  border-radius: 8px;
+}
+
+/* nav buttons: outlined, so they look different from the filled Search button */
+.nav-bar button {
+  padding: 8px 18px;
+  color: #2B6CB0;
+  background: transparent;
+  border: 1px solid #2B6CB0;
+  border-radius: 999px;       /* a pill shape: rounded ends */
+}
+
+/* a light tint on hover */
+.nav-bar button:hover {
+  background: #DCE6F0;
+}
+
 /* ---------- search form, results ---------- */
 
-/* one white card, same idea as .box in the class examples */
+/* one cream card, same idea as .box in the class examples */
 .box {
   margin: 16px 0;
   padding: 16px 20px;
-  background: #FFFFFF;
-  border: 1px solid #D9DED8;
+  background: #F1ECE2;
+  border: 1px solid #CFC7B8;
   border-radius: 8px;
 }
 
@@ -81,7 +113,8 @@ label {
   min-width: 0;               /* lets it shrink on a narrow phone instead of overflowing */
   padding: 8px 10px;
   font-size: 1rem;
-  border: 1px solid #B8C0BA;
+  border: 1px solid #B5AC9B;
+  background: #F7F3EB;        /* a soft cream, a little lighter than the box around it */
   border-radius: 6px;
 }
 
@@ -130,8 +163,8 @@ button:hover {
 .repo-card {
   flex: 1 1 260px;            /* grow: 1, shrink: 1, starting width: 260px */
   padding: 12px 14px;
-  background: #F9FAFB;
-  border: 1px solid #D9DED8;
+  background: #EAE4D8;
+  border: 1px solid #CFC7B8;
   border-radius: 8px;
 }
 
@@ -155,13 +188,124 @@ button:hover {
   line-height: 1.4;
 }
 
+/* ---------- About view ---------- */
+
+/* readable line height for the longer paragraphs */
+.about {
+  line-height: 1.6;
+}
+
+/* each part of About: a thin line above it separates the topics */
+.about section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #CFC7B8;
+}
+
+/* the part headings: the accent color, smaller than the view's heading */
+.about h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: #2B6CB0;
+}
+
+/* space between paragraphs and between the steps */
+.about p {
+  margin: 0 0 10px;
+}
+.about li {
+  margin: 4px 0;
+}
+
+/* ---------- Learn view (LearnView): program type and language cards ---------- */
+
+/* the intro sentence above the cards: a little larger, with room below */
+.intro {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* "Types of programs" and "Languages": headings that split the view into two rows of cards */
+.section-heading {
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  font-size: 1.15rem;
+  border-bottom: 2px solid #2B6CB0;
+}
+
+/* FLEXBOX REGION 4: a row of cards that wraps onto new lines when it's full */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;                  /* even space between cards, across and down */
+}
+
+/* one card (program type or language): shares the row, never narrower than 300px,
+   so wide screens show two side by side and phones show one */
+.type-card {
+  flex: 1 1 300px;            /* grow: 1, shrink: 1, starting width: 300px */
+  padding: 16px 20px;
+  background: #EAE4D8;
+  border: 1px solid #CFC7B8;
+  border-radius: 8px;
+  line-height: 1.5;           /* longer text needs more room between lines */
+}
+
+/* the program type's name */
+.type-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  color: #2B6CB0;
+}
+
+/* small labels like "What is it?" and "Who does it?": quiet, so the text below is the focus */
+.type-card h4 {
+  margin: 14px 0 2px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #52606D;
+}
+
+/* the paragraph under each label */
+.type-card p {
+  margin: 0;
+}
+
+/* language cards: an accent stripe on the left tells them apart from program type cards */
+.language-card {
+  border-left: 4px solid #2B6CB0;
+}
+
+/* the "used for" tag under a language's name: a small pill
+   (.type-card .tag beats .type-card p, which would otherwise remove its margin) */
+.type-card .tag {
+  display: inline-block;      /* only as wide as its text */
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  color: #1F4E80;
+  background: #DCE6F0;
+  border-radius: 999px;
+}
+
+/* the features list: a little space between bullets */
+.language-card ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.language-card li {
+  margin: 2px 0;
+}
+
 /* ---------- status messages (StatusMessage picks one of these by type) ---------- */
 
 /* loading: a calm blue */
 .status-loading {
   padding: 8px 14px;
   border-radius: 8px;
-  background: #EAF2FB;
+  background: #DCE6F0;
   color: #1F4E80;
 }
 
@@ -194,15 +338,187 @@ button:hover {
 .site-footer {
   margin-top: 32px;
   padding: 16px 0 32px;
-  border-top: 1px solid #D9DED8;
+  border-top: 1px solid #CFC7B8;
   font-size: 0.875rem;
   color: #52606D;
 }
+
+/* ---------- theme wrapper and toggle ---------- */
+
+/* the outer wrapper fills the whole window, so its background covers
+   the sides of the 900px column too (body's background is hidden behind it) */
+.App {
+  min-height: 100vh;
+  /* keep the children's margins inside this wrapper. Without it, the header's top
+     margin "collapses" through .page and .App and ends up on <body>, so a strip of
+     body's light background shows above the page in dark mode */
+  display: flow-root;
+}
+
+/* light mode: a warm off-white, not pure white, so switching themes is gentle on the eyes; same colors as body in index.css */
+.light-mode {
+  background: #E6E1D6;
+  color: #2B2824;
+}
+
+/* the toggle button: pinned to the upper right corner of the window */
+.theme-toggle {
+  position: fixed;            /* stays in the corner even when the page scrolls */
+  top: 16px;
+  right: 16px;
+  padding: 8px 18px;          /* same size as the nav buttons */
+  z-index: 2;                /* on top of the cards and the sticky nav bar when they scroll under it */
+  /* outlined pill, matching the nav buttons */
+  color: #2B6CB0;
+  background: #E6E1D6;        /* the page color, not transparent: on narrower screens
+                                 content scrolls under it, and text would show through */
+  border: 1px solid #2B6CB0;
+  border-radius: 999px;
+}
+
+/* a light tint on hover, like the nav buttons */
+.theme-toggle:hover {
+  background: #DCE6F0;
+}
+
+/* ---------- dark mode overrides ---------- */
+/* each rule below repeats a selector from above, with .dark-mode in front,
+   and swaps only the colors; spacing and layout are inherited unchanged */
+
+/* page background and default text */
+.dark-mode {
+  background: #121417;
+  color: #E4E7EB;
+}
+
+/* header and cards: dark gray panels instead of white */
+.dark-mode .site-header,
+.dark-mode .box {
+  background: #1E2228;
+  border-color: #343A42;
+}
+
+/* accent blue: lighter, so it is readable on a dark background */
+.dark-mode .site-header {
+  border-left-color: #63A4E8;
+}
+.dark-mode .site-header h1,
+.dark-mode .repo-card a,
+.dark-mode .site-footer a {
+  color: #63A4E8;
+}
+
+/* gray secondary text: lighter gray */
+.dark-mode .site-header h2,
+.dark-mode .hint,
+.dark-mode .site-footer {
+  color: #A0AAB4;
+}
+
+/* search input */
+.dark-mode .search-row input {
+  background: #121417;
+  color: #E4E7EB;
+  border-color: #4A525C;
+}
+.dark-mode .search-row input:focus {
+  outline-color: #63A4E8;
+  border-color: #63A4E8;
+}
+
+/* repo cards: a little lighter than the box they sit in */
+.dark-mode .repo-card {
+  background: #262B32;
+  border-color: #343A42;
+}
+
+/* status messages: dark tinted backgrounds, light tinted text */
+.dark-mode .status-loading {
+  background: #1A2C42;
+  color: #A8CDF2;
+}
+.dark-mode .status-error {
+  background: #3D1C19;
+  color: #F2ABA4;
+}
+.dark-mode .status-empty {
+  background: #3A2E12;
+  color: #EFD08A;
+}
+
+/* footer divider line */
+.dark-mode .site-footer {
+  border-top-color: #343A42;
+}
+
+/* theme toggle: the dark page color behind it, lighter blue outline and text */
+.dark-mode .theme-toggle {
+  color: #63A4E8;
+  background: #121417;
+  border-color: #63A4E8;
+}
+.dark-mode .theme-toggle:hover {
+  background: #1A2C42;
+}
+
+/* nav bar: dark panel, lighter blue buttons */
+.dark-mode .nav-bar {
+  background: #1E2228;
+  border-color: #343A42;
+}
+.dark-mode .nav-bar button {
+  color: #63A4E8;
+  border-color: #63A4E8;
+}
+.dark-mode .nav-bar button:hover {
+  background: #1A2C42;
+}
+
+/* About view */
+.dark-mode .about section {
+  border-top-color: #343A42;
+}
+.dark-mode .about h3 {
+  color: #63A4E8;
+}
+
+/* program type cards */
+.dark-mode .type-card {
+  background: #262B32;
+  border-color: #343A42;
+}
+.dark-mode .type-card h3 {
+  color: #63A4E8;
+}
+.dark-mode .type-card h4 {
+  color: #A0AAB4;
+}
+.dark-mode .section-heading,
+.dark-mode .language-card {
+  border-color: #63A4E8;
+}
+.dark-mode .language-card {
+  border-top-color: #343A42;
+  border-right-color: #343A42;
+  border-bottom-color: #343A42;
+}
+.dark-mode .type-card .tag {
+  color: #A8CDF2;
+  background: #1A2C42;
+}
+
 
 /* ---------- phones ---------- */
 
 /* on narrow screens, tighten the spacing so more fits */
 @media (max-width: 600px) {
+  /* a fixed button would cover the header on a phone; put it in the
+     normal flow instead, pushed to the right edge */
+  .theme-toggle {
+    position: static;
+    display: block;
+    margin: 12px 16px 0 auto;  /* auto left margin pushes it right */
+  }
   .site-header {
     padding: 16px;
   }
@@ -211,5 +527,60 @@ button:hover {
   }
   .box {
     padding: 12px 14px;
+  }
+  .nav-bar button {
+    padding: 6px 14px;        /* smaller pills, so all four fit on one or two lines */
+  }
+  .type-card {
+    padding: 12px 14px;
+  }
+}
+
+/* ---------- wide screens: nav in the left margin, theme toggle in the right ---------- */
+
+/* 1280px = the 900px page column + a 190px margin on each side: room for a
+   ~155px panel with about 16px of space on both sides of it.
+   Narrower than that, the nav stays the sticky bar along the top (rules above). */
+@media (min-width: 1280px) {
+  /* the nav becomes a sidebar, centered in the left margin */
+  .nav-bar {
+    position: fixed;          /* always visible, and takes no space in the page itself */
+    top: 24px;                /* level with the top of the header */
+    /* the column is centered, so the left margin is (50% - 450px) wide.
+       Put the sidebar's left edge at the middle of that margin... */
+    left: calc((50% - 450px) / 2);
+    /* ...then slide it back by half its own width, so its center sits there.
+       Result: the same space between the window edge and the sidebar
+       as between the sidebar and the page content */
+    transform: translateX(-50%);
+    flex-direction: column;   /* stack the buttons top to bottom instead of side by side */
+    gap: 12px;                /* more room between buttons when they're stacked */
+    padding: 0;
+    margin: 0;
+    /* no panel behind the buttons: they sit straight on the page background */
+    background: transparent;
+    border: none;
+  }
+  /* dark mode's panel color (.dark-mode .nav-bar, further up) is more specific
+     than .nav-bar alone, so it has to be cleared here too */
+  .dark-mode .nav-bar {
+    background: transparent;
+  }
+  /* no width is set, so the sidebar is only as wide as its longest button
+     ("Live Data Search"); the other buttons stretch to match it (flexbox's default) */
+
+  /* slightly smaller buttons in the sidebar */
+  .nav-bar button {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  /* the theme toggle: the same idea, mirrored into the right margin */
+  .theme-toggle {
+    padding: 6px 12px;        /* same size as the sidebar buttons */
+    font-size: 0.9rem;
+    top: 24px;
+    right: calc((50% - 450px) / 2);
+    transform: translateX(50%);  /* +50%: slide right by half its width, to center it */
   }
 }
