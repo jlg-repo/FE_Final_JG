@@ -253,7 +253,7 @@ export const languages = [
       "Slower than compiled languages, but its heavy math libraries run C code underneath",
     ],
     likeIt: "You want quick results with little setup, are interested in data, AI or science, want to automate everyday tasks, or are switching careers.",
-    dislikeIt: "You need raw speed or want to build browser front ends or phone apps (Python isn't used there), or prefer a compiler that catches type mistakes before the program runs.",
+    dislikeIt: "You need raw speed or want to build browser front ends or phone apps (Python isn't ideal there), or prefer a compiler that catches type mistakes before the program runs.",
     asFirstLanguage: "One of the most common first languages; many intro courses use it.",
   },
 ];
