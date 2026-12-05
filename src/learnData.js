@@ -1,6 +1,9 @@
 // learnData.js: the text for the Learn view, as plain data.
 // programTypes: one object per kind of programming (top row of cards)
 //   name             the type, e.g. "Systems"
+//   videoUrl         a YouTube video tutorial
+//   siteUrl          an interactive site to practice on
+//   siteName         the interactive site's name, for the link text
 //   what             what this kind of programming is
 //   who              who does it (jobs, hobbies)
 //   why              why these languages are the usual choice
@@ -8,6 +11,10 @@
 //   alsoUsed         other languages you'll see here, as one string
 // languages: one object per language (second row of cards)
 //   name             the language
+//   searchName       how GitHub spells it in a search (C++ is cpp, C# is csharp)
+//   videoUrl         a YouTube video tutorial
+//   siteUrl          an interactive site to practice on
+//   siteName         the interactive site's name, for the link text
 //   usedFor          which program type(s) it's known for, as one string
 //   summary          where it came from, and where it's used today
 //   features         an array of short strings (key features)
@@ -18,6 +25,9 @@
 export const programTypes = [
   {
     name: "Systems",
+    videoUrl: "https://www.youtube.com/watch?v=yK1uBHPdp30",
+    siteUrl: "https://www.nand2tetris.org/",
+    siteName: "Nand to Tetris",
     what: "The software that other software runs on: operating systems, device drivers, the firmware inside cars, routers and microwaves, databases, and the engines inside web browsers. Systems code talks to the hardware and manages memory directly, so it has to be fast and very reliable.",
     who: "Operating system and embedded engineers, people who build devices and hardware, and teams writing databases, browsers and other performance-critical tools. Computer science courses also use it to teach how computers work underneath.",
     why: "Systems languages compile straight to machine code and let you control memory yourself, with nothing running in the background to slow things down. C has been the standard for 50 years; Rust is the modern alternative built to prevent C's most common bugs.",
@@ -26,6 +36,9 @@ export const programTypes = [
   },
   {
     name: "Web",
+    videoUrl: "https://www.youtube.com/watch?v=zJSY8tbf_ys",
+    siteUrl: "https://www.freecodecamp.org/learn/",
+    siteName: "freeCodeCamp",
     what: "Websites and web apps. The front end is what runs in the browser: the page you see, click and type into. The back end runs on a server: it stores data, handles logins and sends pages to the browser.",
     who: "Front-end, back-end and full-stack (both) developers. Web development is the largest area of programming jobs, and common for freelancers and startups.",
     why: "Browsers only run one programming language, JavaScript, so every front end uses it (or TypeScript, which turns into JavaScript). The back end can be written in almost anything, but Node.js lets you use JavaScript there too, so one language covers both.",
@@ -34,6 +47,9 @@ export const programTypes = [
   },
   {
     name: "Enterprise",
+    videoUrl: "https://www.youtube.com/watch?v=vtPkZShrvXQ",
+    siteUrl: "https://spring.io/guides",
+    siteName: "Spring Guides",
     what: "Large business software: banking, insurance, airline booking, hospital records, inventory, and the internal tools big companies run on. These systems are worked on by many developers and kept running for years or decades, so reliability matters more than novelty.",
     who: "Developers at banks, large companies and government agencies, consultants, and back-end engineers.",
     why: "Java and C# are strict (they check types before the program runs), mature, and backed by large companies (Oracle and Microsoft). They have huge libraries and tools for big teams, and new versions rarely break old code.",
@@ -42,6 +58,9 @@ export const programTypes = [
   },
   {
     name: "Games",
+    videoUrl: "https://www.youtube.com/watch?v=gB1F9G0JXOo",
+    siteUrl: "https://learn.unity.com/",
+    siteName: "Unity Learn",
     what: "Video games, and the engines that run them. An engine (Unreal, Unity, Godot) is the reusable foundation: it draws graphics, runs physics and plays sound 60 or more times a second. Game code sits on top: the rules, characters and levels.",
     who: "Game programmers at studios, indie developers, hobbyists and modders, and people building simulations and VR.",
     why: "Engines need every bit of speed, so they're written in C++. The game itself is usually written in whatever language the engine uses: C# for Unity, C++ (or visual Blueprints) for Unreal, GDScript for Godot. Picking an engine often picks your language.",
@@ -50,6 +69,9 @@ export const programTypes = [
   },
   {
     name: "Mobile",
+    videoUrl: "https://www.youtube.com/watch?v=fis26HvvDII",
+    siteUrl: "https://developer.android.com/courses",
+    siteName: "Android Basics",
     what: "Apps for phones and tablets. Mobile development deals with touch screens, small displays, battery life and publishing through the App Store or Google Play.",
     who: "Mobile developers at app companies and startups, and freelancers building apps for clients.",
     why: "Each platform has an official language and toolset: Swift and Xcode for Apple, Kotlin and Android Studio for Android. Cross-platform frameworks (React Native with JavaScript, Flutter with Dart) let one codebase run on both, at some cost in polish and control.",
@@ -58,6 +80,9 @@ export const programTypes = [
   },
   {
     name: "Data and automation",
+    videoUrl: "https://www.youtube.com/watch?v=r-uOLxNrNk8",
+    siteUrl: "https://www.kaggle.com/learn",
+    siteName: "Kaggle Learn",
     what: "Finding patterns in data (spreadsheets, databases, survey results), making charts, training machine learning and AI models, and writing small scripts that do repetitive work for you: renaming files, cleaning spreadsheets, pulling reports.",
     who: "Data analysts, data scientists, machine learning engineers and researchers, and many non-programmers (accountants, marketers, office staff) who automate parts of their job.",
     why: "Python dominates because it's easy to read and has mature libraries for nearly every data task (pandas, NumPy, scikit-learn, PyTorch), plus notebooks that mix code, notes and charts. SQL is essential for getting data out of databases. R is popular in statistics and academia.",
@@ -69,6 +94,10 @@ export const programTypes = [
 export const languages = [
   {
     name: "C",
+    searchName: "c",
+    videoUrl: "https://www.youtube.com/watch?v=KJgsSFOSQv0",
+    siteUrl: "https://www.learn-c.org/",
+    siteName: "learn-c.org",
     usedFor: "Systems",
     summary: "Created in 1972 at Bell Labs to write the Unix operating system. Still underneath Linux, much of Windows and macOS, and most embedded devices.",
     features: [
@@ -83,6 +112,10 @@ export const languages = [
   },
   {
     name: "Rust",
+    searchName: "rust",
+    videoUrl: "https://www.youtube.com/watch?v=BpPEoZW5IiY",
+    siteUrl: "https://doc.rust-lang.org/rust-by-example/",
+    siteName: "Rust by Example",
     usedFor: "Systems",
     summary: "Reached version 1.0 in 2015, starting at Mozilla. Now used in the Linux kernel, Windows, Firefox, and at companies like Amazon and Cloudflare.",
     features: [
@@ -97,6 +130,10 @@ export const languages = [
   },
   {
     name: "JavaScript",
+    searchName: "javascript",
+    videoUrl: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+    siteUrl: "https://javascript.info/",
+    siteName: "javascript.info",
     usedFor: "Web",
     summary: "Created in 10 days in 1995 at Netscape. It runs in every web browser, and since Node.js (2009) on servers too. This site is written in it, with React.",
     features: [
@@ -111,6 +148,10 @@ export const languages = [
   },
   {
     name: "Java",
+    searchName: "java",
+    videoUrl: "https://www.youtube.com/watch?v=GoXwIVyNvX0",
+    siteUrl: "https://www.learnjavaonline.org/",
+    siteName: "learnjavaonline.org",
     usedFor: "Enterprise",
     summary: "Released by Sun Microsystems in 1995 with the slogan \"write once, run anywhere.\" A standard for big-business back ends, and the main Android language before Kotlin.",
     features: [
@@ -126,6 +167,10 @@ export const languages = [
   },
   {
     name: "C++",
+    searchName: "cpp",
+    videoUrl: "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+    siteUrl: "https://www.learncpp.com/",
+    siteName: "learncpp.com",
     usedFor: "Games",
     summary: "Released in 1985 as \"C with classes.\" The core of Unreal Engine and most big-budget games, and also browsers, Adobe software and financial trading systems.",
     features: [
@@ -140,6 +185,10 @@ export const languages = [
   },
   {
     name: "C#",
+    searchName: "csharp",
+    videoUrl: "https://www.youtube.com/watch?v=GhQdlIFylQ8",
+    siteUrl: "https://www.learncs.org/",
+    siteName: "learncs.org",
     usedFor: "Games, enterprise software",
     summary: "Introduced by Microsoft in 2000. The language of the Unity engine, and widely used for Windows apps and business websites (ASP.NET).",
     features: [
@@ -154,6 +203,10 @@ export const languages = [
   },
   {
     name: "Swift",
+    searchName: "swift",
+    videoUrl: "https://www.youtube.com/watch?v=comQ1-x2a1Q",
+    siteUrl: "https://www.apple.com/swift/playgrounds/",
+    siteName: "Swift Playgrounds",
     usedFor: "Mobile",
     summary: "Introduced by Apple in 2014 to replace Objective-C. Used for iPhone, iPad, Mac and Apple Watch apps.",
     features: [
@@ -168,6 +221,10 @@ export const languages = [
   },
   {
     name: "Kotlin",
+    searchName: "kotlin",
+    videoUrl: "https://www.youtube.com/watch?v=F9UC9DY-vIU",
+    siteUrl: "https://play.kotlinlang.org/koans/overview",
+    siteName: "Kotlin Koans",
     usedFor: "Mobile",
     summary: "Created by JetBrains (version 1.0 in 2016). Google's preferred language for Android since 2019. It runs alongside Java and can use any Java library.",
     features: [
@@ -182,6 +239,10 @@ export const languages = [
   },
   {
     name: "Python",
+    searchName: "python",
+    videoUrl: "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    siteUrl: "https://www.learnpython.org/",
+    siteName: "learnpython.org",
     usedFor: "Data and automation",
     summary: "Created by Guido van Rossum in 1991 with readability as the top goal. The leading language for data science and AI, and also used for web back ends (Django, Flask) and everyday scripts.",
     features: [

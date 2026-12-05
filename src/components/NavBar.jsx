@@ -1,6 +1,5 @@
 // the row of view buttons (About, Learn, Live Data Search).
 // App owns the `view` state; NavBar only shows buttons and tells App which one was pressed.
-// Class pattern: lifting state up, Week13/thursday/final/src/App.jsx (parent state + handler, child calls it)
 
 // the navigation bar
 function NavBar(props) {

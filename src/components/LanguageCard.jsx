@@ -24,6 +24,11 @@ function LanguageCard(props) {
   // map features to <li>s with the function above
   const featureItems = features.map(makeFeatureItem);
 
+  // the tutorial links: a YouTube video, and an interactive site with its name
+  const videoUrl = props.videoUrl;
+  const siteUrl = props.siteUrl;
+  const siteName = props.siteName;
+
 
   // return the card
   return (
@@ -45,6 +50,12 @@ function LanguageCard(props) {
       <p>{dislikeIt}</p>
       <h4>As a first language</h4>
       <p>{asFirstLanguage}</p>
+      {/* two links, so a visitor can start learning straight from the card */}
+      <h4>Tutorials</h4>
+      <ul>
+        <li><a href={videoUrl}>Video tutorial</a></li>
+        <li><a href={siteUrl}>{siteName}</a></li>
+      </ul>
     </article>
   );
 }

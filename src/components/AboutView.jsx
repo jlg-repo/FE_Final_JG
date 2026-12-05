@@ -28,11 +28,14 @@ function AboutView() {
           <li>
             <strong>Learn</strong>: the main kinds of programming (systems, web, games,
             mobile, data and more) and the languages each one uses, then a card for each
-            language: what it's like, and who might enjoy it.
+            language: what it's like, and who might enjoy it. Use the search box to find a
+            type or language quickly. Every card ends with a video tutorial and an
+            interactive site, so you can start learning anything that catches your eye.
           </li>
           <li>
             <strong>Live Data Search</strong>: search any language and see the most-starred
             projects on GitHub right now, to find out what kinds of programs people are building with it.
+            Tick several of the languages from the Learn page to compare their top projects side by side.
           </li>
         </ol>
       </section>

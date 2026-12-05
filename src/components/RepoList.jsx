@@ -1,5 +1,5 @@
-// fetches GitHub's most-starred repos for the searched language and shows them.
-// Built from Week13/thursday/final/src/components/MatchList.jsx.
+// fetches GitHub's most-starred repos for the searched language(s) and shows them:
+// the boxes ticked when Search was pressed, or the typed language if none were.
 
 // bring in useState and useEffect from React
 import { useState, useEffect } from "react";
@@ -22,15 +22,17 @@ function makeItem(repo) {
       <a href={repo.html_url}>{repo.full_name}</a>
       {/* how many people starred it */}
       <p>{repo.stargazers_count} stars</p>
+      {/* its main language, so mixed results say which is which; some repos have none */}
+      {repo.language && <p>{repo.language}</p>}
       {/* what it is; some repos have none, and then nothing shows */}
       <p>{repo.description}</p>
     </li>
   );
 }
 
-// the list of top repos for the searched language
+// the list of top repos for the searched language(s)
 function RepoList(props) {
-  // read the searched language from props; App owns it
+  // read the typed language from props; App owns it
   const language = props.language;
   // read how many times Search was pressed; App owns it
   const searchCount = props.searchCount;
@@ -40,8 +42,10 @@ function RepoList(props) {
   const [isLoading, setIsLoading] = useState(true);
   // state: what went wrong; empty means nothing did
   const [errorMessage, setErrorMessage] = useState("");
-  // state: how many public repos use this language
+  // state: how many public repos match the search
   const [totalCount, setTotalCount] = useState(0);
+  // read the boxes ticked when Search was pressed (searchNames); App owns it
+  const submittedLanguages = props.submittedLanguages;
 
   // async: this function is allowed to wait
   async function loadRepos() {
@@ -49,13 +53,22 @@ function RepoList(props) {
     // and one error would stick around for every search after it
     setIsLoading(true);
     setErrorMessage("");
-    // glue the address together, e.g. ...?q=language:python&sort=stars...
-    const url = SEARCH_URL + language + SEARCH_OPTIONS;
     // try: run these lines; if one fails, jump to catch
     try {
+      // the typed language, made safe for a web address: "c++" becomes "c%2B%2B",
+      // otherwise the + and # would break the URL
+      let languageQuery = encodeURIComponent(language);
+      // boxes were submitted: search those instead. ["c", "rust"] becomes
+      // "c+language:rust", and GitHub returns top repos in C OR Rust
+      if (submittedLanguages.length > 0) {
+        languageQuery = submittedLanguages.join("+language:");
+      }
+      // glue the address together, e.g. ...?q=language:python&sort=stars...
+      // (SEARCH_URL already ends in "language:")
+      const url = SEARCH_URL + languageQuery + SEARCH_OPTIONS;
       // start the request; wait here until the response arrives
       const response = await fetch(url);
-      // 422 means GitHub doesn't know that language: treat it as an empty result
+      // 422 means GitHub doesn't know that language,treat it as an empty result
       if (response.status === 422) {
         // no repos
         setRepos([]);
@@ -93,8 +106,8 @@ function RepoList(props) {
   function startLoading() {
     loadRepos();
   }
-  // run again when the language changes (new URL) or search is retried
-  useEffect(startLoading, [language, searchCount]);
+  // run again when the typed language or submitted boxes change (new URL), or Search is pressed again
+  useEffect(startLoading, [language, submittedLanguages, searchCount]);
 
   // while we wait, show the loading message instead of the list
   if (isLoading) {
@@ -123,27 +136,33 @@ function RepoList(props) {
     );
   }
 
-  // GitHub found nothing for this language
+  // GitHub found nothing for this search
   if (totalCount === 0) {
     return (
       <section className="box">
         {/* the heading */}
         <h2>Repositories</h2>
         {/* the empty version */}
-        <StatusMessage type="empty" message="GitHub has no language by that name." />
+        <StatusMessage type="empty" message="GitHub found no repositories for this search." />
       </section>
     );
   }
 
   // turn each repo into a card
   const items = repos.map(makeItem);
+  // the typed language, or the submitted boxes joined with "or", e.g. "c or rust"
+  let resultsLanguage = language;
+  if (submittedLanguages.length > 0) {
+    resultsLanguage = submittedLanguages.join(" or ");
+  }
+
   // return the box
   return (
     <section className="box">
       {/* the heading */}
       <h2>Repositories</h2>
-      {/* how many repos use this language, straight from GitHub */}
-      <p>{totalCount} public repos use {language}</p>
+      {/* how many repos match, straight from GitHub */}
+      <p>{totalCount} public repos use {resultsLanguage}</p>
       {/* the cards */}
       <ul className="repo-list">{items}</ul>
     </section>

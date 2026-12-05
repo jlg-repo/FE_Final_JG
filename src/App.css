@@ -147,6 +147,29 @@ button:hover {
   color: #52606D;
 }
 
+.language-options-heading {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.languages label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.languages input {
+  margin: 0;
+}
+
 /* ---------- repo cards ---------- */
 
 /* FLEXBOX REGION 2: the cards wrap into a grid of rows */
@@ -271,6 +294,15 @@ button:hover {
 /* the paragraph under each label */
 .type-card p {
   margin: 0;
+}
+
+/* the tutorial links. Without this the browser's default blue (and darker purple
+   once clicked) is used, which is almost unreadable on the dark cards.
+   :visited gets the same color, so a clicked link doesn't fade */
+.type-card a,
+.type-card a:visited {
+  color: #1F4E80;             /* darker accent: 6.7:1 contrast on the card (WCAG minimum is 4.5:1) */
+  font-weight: bold;
 }
 
 /* language cards: an accent stripe on the left tells them apart from program type cards */
@@ -501,6 +533,11 @@ button:hover {
   border-top-color: #343A42;
   border-right-color: #343A42;
   border-bottom-color: #343A42;
+}
+/* tutorial links: a lighter blue than the headings, 7.7:1 contrast on the dark card */
+.dark-mode .type-card a,
+.dark-mode .type-card a:visited {
+  color: #8CC4F5;
 }
 .dark-mode .type-card .tag {
   color: #A8CDF2;
